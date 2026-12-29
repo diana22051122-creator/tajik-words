@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Слова таджикского языка</title>
+<style>
+  :root{
+    --bg:#eef4ee;
+    --card:#ffffff;
+    --ink:#1f2a22;
+    --muted:#7d8f82;
+    --green:#3f6b4f;
+    --green-soft:#dcebdf;
+    --green-line:#b9d4bf;
+    --accent:#2f5d43;
+    --radius:26px;
+    --shadow:0 10px 30px rgba(47,93,67,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    background:linear-gradient(180deg,#e9f1ea 0%,#f3f8f3 60%,#e6efe7 100%);
+    color:var(--ink);display:flex;justify-content:center;
+  }
+  .app{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;padding:14px 14px 0;position:relative}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .title{font-size:21px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .streak{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:var(--shadow);font-weight:700;font-size:15px}
+  .streak .flame{color:#e08b3a}
+  .subline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:4px}
+  .subline a{color:var(--accent);font-weight:700;text-decoration:none}
+  .learned-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);margin-bottom:10px}
+  .learned-row .big{font-size:22px;font-weight:800;color:var(--ink)}
+  .stage{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding-bottom:96px}
+  .card{background:var(--card);border-radius:var(--radius);padding:16px 16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .pill{background:var(--green-soft);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.6px;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+  .dots{display:flex;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#d8e4da}
+  .dot.on{background:var(--accent)}
+  .book-circle{width:150px;height:150px;border-radius:50%;background:linear-gradient(145deg,#e3efe5,#d2e5d6);display:flex;align-items:center;justify-content:center;margin:6px auto 16px}
+  .book-circle svg{width:70px;height:70px;color:var(--accent)}
+  .word{text-align:center;font-size:36px;font-weight:700;line-height:1.25;margin:6px 0 4px}
+  .translit{text-align:center;color:var(--muted);font-size:16px;margin-bottom:4px}
+  .translation{text-align:center;font-size:26px;font-weight:800;margin:2px 0 8px}
+  .freq{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px}
+  .divider{height:1px;background:#e6efe7;margin:6px 0 14px}
+  .btn{width:100%;border:none;border-radius:999px;padding:15px;background:linear-gradient(180deg,#4a7c5b,#3a674b);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(58,103,75,.28)}
+  .btn:active{transform:translateY(1px)}
+  .example{display:flex;justify-content:space-between;align-items:center;color:#33453a;font-size:14px;font-weight:600;margin-top:14px}
+  .example span:last-child{color:var(--muted);font-weight:500}
+  .options{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;border:1.5px solid #e3ece5;background:#fbfdfb;font-size:18px;cursor:pointer;transition:.15s}
+  .opt .num{width:26px;height:26px;border-radius:50%;background:var(--green-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:0 0 auto}
+  .opt .txt{text-align:right;flex:1;font-size:22px;font-weight:600}
+  .opt.correct{border-color:#3f8b58;background:#e7f5ea}
+  .opt.wrong{border-color:#c96a64;background:#fbeceb}
+  .opt.dim{opacity:.55}
+  .feedback{margin-top:14px;border-radius:18px;padding:12px 14px;background:#e7f5ea;color:#245235}
+  .feedback.wrong{background:#fbeceb;color:#7a2f2b}
+  .feedback .fb-title{font-weight:800;font-size:15px;margin-bottom:2px}
+  .feedback .fb-sub{font-size:13px;opacity:.8;margin-bottom:10px}
+  .two-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .two-buttons .btn{padding:13px;font-size:15px}
+  .btn.red{background:#fbeceb;color:#9a3f3a;border:1.5px solid #e7c1bd;box-shadow:none}
+  .btn.green{background:#e7f5ea;color:#2f6b44;border:1.5px solid #b9d9c2;box-shadow:none}
+  .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px rgba(47,93,67,.12);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:20}
+  .nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#9aa9a0;font-weight:700;cursor:pointer;position:relative}
+  .nav button.active{color:var(--accent)}
+  .nav svg{width:22px;height:22px}
+  .badge{position:absolute;top:-4px;right:14px;background:#3f6b4f;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 6px;min-width:18px;text-align:center}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+  .list-item{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:var(--shadow);margin-bottom:8px;font-size:15px}
+  .list-item b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">Слова таджикского</div>
+    <div class="streak"><span class="flame">🔥</span><span id="streakVal">0</span></div>
+  </div>
+
+  <div class="subline">
+    <span>Прогресс сохраняется на этом устройстве</span>
+    <a href="#" id="resetBtn">Сброс</a>
+  </div>
+
+  <div class="learned-row">
+    <span>Выучено</span>
+    <span><span class="big" id="learnedVal">0</span> / <span id="totalVal">500</span></span>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <nav class="nav">
+    <button class="active" data-tab="explore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Изучение
+    </button>
+    <button data-tab="rep">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 20v-5h5"/></svg>
+      Повторение
+      <span class="badge" id="repBadge">0</span>
+    </button>
+    <button data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      Прогресс
+    </button>
+    <button data-tab="rating">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg>
+      Рейтинг
+    </button>
+    <button data-tab="dict">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5ZM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5Z"/></svg>
+      Словарь
+    </button>
+  </nav>
+</div>
+
+<script>
+const WORDS = [
+["ба","и"],["аз","из / от"],["дар","в"],["барои","для"],["аст","есть (связка)"],
+["то","до / чтобы"],["онҳо","они"],["бар","на / над"],["ҳамин","этот / этот же"],["ту","ты"],
+["нест","нет / не имеется"],["пас","затем / после"],["ин","этот"],["ман","я"],["шумо","вы"],
+["вай","он / она"],["мо","мы"],["он","тот"],["ва","и"],["ё","или"],
+["аммо","но"],["чӣ","что"],["кӣ","кто"],["кадом","какой / который"],["чаро","почему"],
+["агар","если"],["будан","быть"],["буд","был"],["доштан","иметь"],["доранд","имеют"],
+["метавонад","может"],["хоҳад","будет"],["гуфт","сказал"],["мегӯям","говорю"],["кунад","делает"],
+["мехоҳанд","хотят"],["рафт","пошёл"],["хондан","читать"],["сохтан","строить"],["пурсидан","спрашивать"],
+["бояд","нужно / должен"],["хона","дом"],["замин","земля"],["ҳаво","воздух / погода"],["об","вода"],
+["нон","хлеб"],["мардум","люди"],["падар","отец"],["модар","мать"],["бародар","брат"],
+["хоҳар","сестра"],["зан","женщина"],["мард","мужчина"],["кӯдак","ребёнок"],["вақт","время"],
+["кор","дело / работа"],["сухан","слово"],["Ҷаҳон","мир / вселенная"],["хуб","хороший / хорошо"],["бад","плохой"],
+["калон","большой"],["майда","маленький"],["нав","новый"],["куҳна","старый"],["гарм","горячий"],
+["хунук","холодный"],["баланд","высокий"],["паст","низкий"],["зуд","быстро"],["оҳиста","медленно"],
+["ҳамчунин","также"],["ҳатто","даже"],["тақрибан","приблизительно"],["миз","стол"],["кат","кровать"],
+["чевон","шкаф"],["косача","чашка"],["кошук","ложка"],["корд","нож"],["табак","тарелка"],
+["калид","ключ"],["курта","рубашка / платье"],["телпак","шапка"],["пойафзол","обувь"],["шаҳр","город"],
+["деҳа","деревня"],["кӯча","улица"],["майдон","площадь"],["истгоҳ","остановка"],["вокзал","вокзал"],
+["хавопаймо","самолёт"],["мошин","машина"],["духтур","врач"],["беморхона","больница"],["дармонхона","аптека"],
+["саломатӣ","здоровье"],["муҳандис","инженер"],["мусофир","пассажир"],["дузанда","швея"],["бозор","рынок"],
+["дарё","река"],["кӯл","озеро"],["шавҳар","муж"],["фарзандон","дети"],["хешовандон","родственники"],
+["пойтахт","столица"],["ноҳия","район"],["хучра","квартира / комната"],["шарбат","сок"],["санбуса","пирожок"],
+["чатр","зонт"],["корт","карта"],["чипта","билет"],["роҳ","дорога / путь"],["баромадгоҳ","выход"],
+["навбатдор","дежурный"],["харорат","температура"],["сабт","запись"],["талон","талон"],["эмкунӣ","прививка"],
+["чарроҳ","хирург"],["окулист","окулист"],["бемор","больной"],["дармон","лекарство"],["дард","боль"],
+["сар","голова"],["чашм","глаз"],["даст","рука"],["пой","нога"],["дил","сердце"],
+["хун","кровь"],["устухон","кость"],["пӯст","кожа"],["мӯй","волосы"],["дандон","зуб"],
+["забон","язык"],["гӯш","ухо"],["бинӣ","нос"],["даҳон","рот"],["гардан","шея"],
+["шикам","живот"],["пушт","спина"],["ангушТ","палец"],["нохун","ноготь"],["ашк","слеза"],
+["арақ","пот"],["нафас","дыхание"],["хоб","сон"],["орзу","мечта / желание"],["фикр","мысль"],
+["акл","ум / разум"],["ҳис","чувство"],["рӯҳ","душа"],["ҷон","душа / жизнь"],["ном","имя"],
+["насаб","фамилия"],["син","возраст"],["сол","год"],["моҳ","месяц / луна"],["рӯз","день"],
+["шаб","ночь"],["субҳ","утро"],["бегоҳ","вечер"],["нимрӯзӣ","полдень"],["ҳафта","неделя"],
+["имрӯз","сегодня"],["фардо","завтра"],["дирӯз","вчера"],["ҳоло","сейчас"],["баъд","потом"],
+["пеш","раньше / перед"],["болО","вверх / выше"],["поён","вниз / ниже"],["дарун","внутри"],["берун","снаружи"],
+["наздик","близко"],["дур","далеко"],["рост","правда / прямо"],["дуруст","правильно"],["хато","ошибка"],
+["савол","вопрос"],["ҷавоб","ответ"],["маълумот","информация"],["хабар","новость"],["мактаб","школа"],
+["донишгоҳ","университет"],["китоб","книга"],["дафтар","тетрадь"],["қалам","ручка"],["коғаз","бумага"],
+["дарс","урок"],["калима","слово"],["ҷумла","предложение"],["матн","текст"],["сафҳа","страница"],
+["рақам","номер / цифра"],["ҳарф","буква"],["овоз","голос / звук"],["суруд","песня"],["мусиқӣ","музыка"],
+["расм","рисунок / картина"],["ранг","цвет"],["сафед","белый"],["сиёҳ","чёрный"],["сурх","красный"],
+["кабуд","синий"],["сабз","зелёный"],["зард","жёлтый"],["қаҳваранг","коричневый"],["хокӣ","серый"],
+["бунафш","фиолетовый"],["норанҷӣ","оранжевый"],["гӯшт","мясо"],["моҳӣ","рыба"],["шир","молоко"],
+["панир","сыр"],["равған","масло"],["тухм","яйцо"],["мева","фрукты"],["себ","яблоко"],
+["нор","гранат"],["ангур","виноград"],["зардолу","абрикос"],["шафтолу","персик"],["олу","слива"],
+["гилОс","вишня"],["тарбуз","арбуз"],["хаРбуза","дыня"],["лимӯ","лимон"],["портуқол","апельсин"],
+["сабзӣ","морковь"],["пиёз","лук"],["сир","чеснок"],["картошка","картофель"],["помидор","помидор"],
+["бодиринг","огурец"],["карам","капуста"],["шолӣ","рис"],["гандум","пшеница"],["орд","мука"],
+["намак","соль"],["шакар","сахар"],["чой","чай"],["қаҳва","кофе"],["май","вино"],
+["пиво","пиво"],["таом","еда / блюдо"],["шӯрбо","суп"],["палав","плов"],["кулча","лепёшка"],
+["ширинӣ","сладости"],["мурч","перец"],["зира","тмин"],["дорчин","корица"],["заъфарон","шафран"],
+["кунҷид","кунжут"],["чормағз","грецкий орех"],["бодом","миндаль"],["писта","фисташка"],["мағз","мозг / ядро"],
+["парранда","птица"],["мурғ","курица"],["хурӯс","петух"],["гов","корова"],["гӯсфанд","овца"],
+["буз","коза"],["асп","лошадь"],["хар","осёл"],["шутUR","верблюд"],["саг","собака"],
+["гурба","кошка"],["муш","мышь"],["хаРгӯш","кролик"],["оҳу","газель"],["говмеш","буйвол"],
+["хирс","медведь"],["руг","лиса"],["гург","волк"],["шер","лев"],["паланг","тигр / барс"],
+["фил","слон"],["маймун","обезьяна"],["мор","змея"],["калтакалос","ящерица"],["бақа","лягушка"],
+["пашша","комар"],["магас","муха"],["занбӯр","пчела"],["гунда","клоп"],["кайк","клещ"],
+["тортанак","паук"],["чарх","колесо"],["автобус","автобус"],["қатора","поезд"],["самолёт","самолёт"],
+["киштӣ","корабль"],["дучарха","велосипед"],["хиёбон","проспект"],["пул","мост"],["тоннел","туннель"],
+["фурудгоҳ","аэропорт"],["бандар","порт"],["қишлоқ","кишлак"],["вилоят","область"],["кишвар","страна"],
+["бино","здание"],["ҳавли","двор"],["боғ","сад"],["дар","дверь"],["тиреза","окно"],
+["девор","стена"],["бом","крыша"],["фарш","пол"],["болохона","потолок"],["зина","лестница"],
+["ошхона","кухня"],["ҳаммом","ванная"],["хобгоҳ","спальня"],["меҳмонхона","гостиная"],["коридор","коридор"],
+["балкон","балкон"],["дарвоза","ворота"],["қулф","замок"],["чанғак","крючок"],["мех","гвоздь"],
+["винт","винт"],["болға","молоток"],["арра","пила"],["ранда","рубанок"],["бура","дрель"],
+["қайчӣ","ножницы"],["сӯзан","игла"],["ришта","нитка"],["шона","расчёска"],["чӯтка","щётка"],
+["сαбун","мыло"],["шомпун","шампунь"],["xаm","крем"],["xушбӯй","духи"],["ойна","зеркало"],
+["дастмол","полотенце"],["рӯймол","платок"],["кӯрпа","одеяло"],["болишт","подушка"],["мат","матрас"],
+["ҷойнамо","ковёр"],["парда","занавеска"],["чароғ","лампа"],["шамъ","свеча"],["барқ","электричество"],
+["сим","провод"],["чароғак","фонарик"],["батарея","батарея"],["телевизор","телевизор"],["радио","радио"],
+["телефон","телефон"],["компютер","компьютер"],["интернет","интернет"],["почта","почта"],["хат","письмо"],
+["паём","сообщение"],["рӯзнома","газета"],["маҷалла","журнал"],["сурат","фотография"],["нақш","узор / рисунок"],
+["харита","карта"],["глобус","глобус"],["аҷаб","чудо"],["воқеа","событие"],["ҳодиса","происшествие"],
+["садама","авария"],["ҷанг","война"],["сулҳ","мир"],["давлат","государство"],["ҳукумат","правительство"],
+["президент","президент"],["вазир","министр"],["сарвазир","премьер-министр"],["парлумон","парламент"],["маҳкама","суд"],
+["судя","судья"],["адвокат","адвокат"],["полиция","полиция"],["аскар","солдат"],["артиш","армия"],
+["милитсия","милиция"],["қонун","закон"],["ҳуқуқ","право"],["вазифа","обязанность / задача"],["ҷазо","наказание"],
+["ҷиноят","преступление"],["гуноҳ","грех / вина"],["адл","справедливость"],["озодӣ","свобода"],["ҳақ","право / доля"],
+["озод","свободный"],["банда","раб"],["подшоҳ","царь"],["шоҳ","шах"],["амир","эмир"],
+["сардор","вождь / командир"],["фармон","приказ"],["қарор","решение"],["шарт","условие"],["шартнома","договор"],
+["ваъда","обещание"],["қасам","клятва"],["имзо","подпись"],["мӯҳр","печать"],["ҳуҷҷат","документ"],
+["шаҳодатнома","свидетельство"],["паспорт","паспорт"],["раводид","виза"],["шаҳрвандӣ","гражданство"],["миллат","нация"],
+["халқ","народ"],["қабила","племя"],["оила","семья"],["хонавода","семья / домочадцы"],["падару модар","родители"],
+["фарзанд","ребёнок"],["писар","сын"],["духтар","дочь"],["бобо","дедушка"],["бибӣ","бабушка"],
+["амак","дядя (по отцу)"],["тоға","дядя (по матери)"],["хола","тётя (по матери)"],["амма","тётя (по отцу)"],["ҷиян","племянник"],
+["домод","зять / жених"],["арӯс","невеста"],["кудо","золовка"],["дӯст","друг"],["душман","враг"],
+["ҳамкор","коллега"],["ҳамсар","супруг(а)"],["навзод","новорождённый"],["ҷавон","молодой"],["пир","старый"],
+["одам","человек"],["шахс","личность"],["ҷомеа","общество"],["хиЗб","партия"],["ташкилот","организация"],
+["гурӯҳ","группа"],["даста","отряд / команда"],["ҷамъият","общество / объединение"],["комитет","комитет"],["иттифоқ","союз"],
+["маҷлис","собрание"],["кунфронс","конференция"],["семенор","семинар"],["машғулот","занятие"],["имтиҳон","экзамен"],
+["баҳо","оценка"],["диплом","диплом"],["институт","институт"],["коллеҷ","колледж"],["кӯдакистон","детский сад"],
+["муаллим","учитель"],["устод","преподаватель / мастер"],["донишҷӯ","студент"],["талаба","учащийся"],["шогирд","ученик"],
+["бод","мел"],["тахта","доска"],["курсӣ","стул"],["санҷиш","контрольная"],["натиҷа","результат"],
+["илм","наука"],["фан","предмет / дисциплина"],["риёзӣ","математика"],["физика","физика"],["химия","химия"],
+["биология","биология"],["таърих","история"],["ҷуғрофия","география"],["адабиёт","литература"],["санъат","искусство"],
+["варзиш","спорт"],["футбол","футбол"],["баскетбол","баскетбол"],["волейбол","волейбол"],["теннис","теннис"],
+["шатранҷ","шахматы"],["варзишгоҳ","стадион"],["ҳавз","бассейн"],["машқ","тренировка"],["бозӣ","игра"],
+["саёҳат","путешествие"],["сафар","поездка"],["масофа","расстояние"],["соат","час / часы"],["дақиқа","минута"],
+["сония","секунда"],["нимшаб","полночь"],["аср","век"],["замон","время / эпоха"],["давра","период"],
+["ибтидо","начало"],["анҷом","конец"],["миёна","середина"],["парерӯз","позавчера"],["пасфардо","послезавтра"],
+["ҳамеша","всегда"],["ҳеҷгоҳ","никогда"],["баъзан","иногда"],["кам","редко"],["дер","поздно / долго"],
+["барвақт","рано"],["ҳозир","сейчас / готовый"],["тайёр","готовый"],["омода","готовый"],["холӣ","пустой"],
+["пур","полный"],["кушод","открытый"],["пӯшида","закрытый"],["дароз","длинный"],["кӯтоҳ","короткий"],
+["паҳн","широкий"],["танги","узкий"],["ғафс","толстый"],["тунук","тонкий"],["вазнин","тяжёлый"],
+["сабук","лёгкий"],["қавӣ","сильный"],["заиф","слабый"],["сард","холодный"],["хушк","сухой"],
+["тар","мокрый"],["тоза","чистый"],["лойолуд","грязный"],["равшан","светлый"],["торик","тёмный"],
+["азим","огромный"],["беҳтарин","лучший"],["бадтарин","худший"],["аввал","первый"],["охир","последний"],
+["дигар","другой"],["чунин","такой"],["чунон","такой (тот)"],["ҳама","все"],["ҳеҷ","никакой"],
+["дигарон","другие"],["хар","каждый"],["якчоя","вместе"],["алоҳида","отдельно"],["танҳо","только / один"],
+["фақат","только"],["низ","также"],["ҳам","тоже"],["вале","но / однако"],["яъне","то есть"],
+["масалан","например"],["албатта","конечно"],["дақиқан","точно"],["воқеан","действительно"],["шубҳа","сомнение"],
+["бовар","вера / доверие"],["умед","надежда"],["хоҳиш","желание"],["ниёт","намерение"],["мақсад","цель"],
+["нақша","план"],["масъала","проблема / вопрос"],["сабаб","причина"],["таъсир","влияние"],["аҳамият","значение"],
+["фоида","польза"],["зарар","вред"],["хатар","опасность"],["бехатарӣ","безопасность"],["ҳифз","защита"],
+["кӯмак","помощь"],["ёрдам","помощь"],["дастгирӣ","поддержка"],["ҳамкорӣ","сотрудничество"],["муносибат","отношение"],
+["робита","связь"],["тамос","контакт"],["гуфтугӯ","разговор"],["баҳс","спор"],["музокира","переговоры"],
+["созишнома","соглашение"],["дастур","инструкция"],["қоида","правило"],["тартиб","порядок"],["низом","система / порядок"],
+["сохтор","структура"],["таркиб","состав"],["шакл","форма"],["навъ","вид / сорт"],["гуна","вид / разновидность"],
+["намуд","вид / образец"],["мисол","пример"],["намуна","образец"],["андоза","размер"],["меъёр","норма"],
+["стандарт","стандарт"],["сифат","качество"],["миқдор","количество"],["шумор","число / счёт"],["ҳисоб","счёт"],
+["арзиш","стоимость / ценность"],["пул","деньги"],["тилло","золото"],["нуқра","серебро"],["мис","медь"],
+["оҳан","железо"],["фӯлод","сталь"],["алюмин","алюминий"],["ангишт","уголь"],["нафт","нефть"],
+["газ","газ"],["чашма","родник"],["наҳр","канал"],["баҳр","море"],["уқёнус","океан"],
+["кӯҳ","гора"],["дара","ущелье"],["води","долина"],["дашт","степь"],["биёбон","пустыня"],
+["ҷангал","лес"],["чаман","луг"],["осмон","небо"],["офтоб","солнце"],["ситора","звезда"],
+["сайёра","планета"],["абр","облако"],["борон","дождь"],["барф","снег"],["шабнам","роса"],
+["жола","град"],["тӯфон","буря"],["бод","ветер"],["гармӣ","жара"],["сардӣ","холод"],
+["иқлим","климат"],["табиат","природа"],["муҳит","окружающая среда"],["хок","земля / почва"],["санг","камень"],
+["рег","песок"],["гил","глина"],["чарм","кожа"],["чӯб","дерево"],["дах","дерево (растение)"],
+["барг","лист"],["гул","цветок"],["реша","корень"],["шоха","ветка"],["тана","ствол"],
+["металл","металл"],["шиша","стекло"],["пластмасса","пластмасса"],["матоъ","ткань"],["пахта","хлопок"],
+["пашм","шерсть"],["абрешим","шёлк"],["лостик","резина"],["буӯ","запах"],["маза","вкус"],
+["нур","свет"],["соя","тень"],["вазн","вес"],["дарозӣ","длина"],["паҳноӣ","ширина"],
+["баландӣ","высота"],["чуқурӣ","глубина"],["суръат","скорость"],["қувва","сила"],["энергия","энергия"],
+["ҳаракат","движение"],["сукун","покой"],["тавозун","равновесие"],["фишор","давление"],["кашиш","натяжение"],
+["гардиш","вращение"],["ларзиш","колебание"],["мавҷ","волна"],["ҷараён","течение / ток"],["тағйир","изменение"],
+["тараққиёт","развитие"],["рушд","рост"],["инкишоф","развитие"],["таназзул","упадок"],["буҳрон","кризис"],
+["муваффақият","успех"],["нокомӣ","неудача"],["ғалаба","победа"],["шикаст","поражение"],["озмун","испытание"],
+["назорат","контроль"],["тафтиш","проверка / расследование"],["таҳлил","анализ"],["хулоса","вывод"],["ҳукм","решение / суждение"],
+["андеша","размышление"],["тасаввур","представление"],["хотира","память"],["дониш","знание"],["таҷриба","опыт"],
+["маҳорат","мастерство"],["қобилият","способность"],["истеъдод","талант"],["заковат","ум / сообразительность"],["фаҳм","понимание"],
+["идрок","восприятие"],["шуур","сознание"],["зеҳн","ум"],["манТиқ","логика"],["ҳикмат","мудрость"],
+["фалсафа","философия"],["дин","религия"],["имон","вера"],["ислом","ислам"],["мазҳаб","вероисповедание"],
+["намоз","намаз"],["рӯза","пост"],["ҳаҷ","хадж"],["қуръон","Коран"],["масҷид","мечеть"],
+["мулло","мулла"],["имом","имам"],["ахлоқ","мораль"],["одоб","этикет"],["намус","честь"],
+["шараф","слава / честь"],["ҳурмат","уважение"],["эҳтиром","почтение"],["муҳаббат","любовь"],["дӯстӣ","дружба"],
+["адоват","вражда"],["рашк","ревность"],["хашм","гнев"],["ғазаб","ярость"],["шодӣ","радость"],
+["хурсандӣ","удовольствие"],["ғам","печаль"],["андӯҳ","горе"],["азоб","мучение"],["ташвиш","беспокойство"],
+["хавотир","тревога"],["тарс","страх"],["даҳшат","ужас"],["ҳайрат","удивление"],["таассурот","впечатление"],
+["ҳиссиёт","эмоции"],["кайфият","настроение"],["хислат","черта характера"],["одат","привычка"],["рафтор","поведение"],
+["амал","действие / дело"],["кирдор","поступок"],["савоб","благое дело"],["адолат","справедливость"],["зӯрӣ","насилие"],
+["фиреб","обман"],["дуздӣ","воровство"],["ғорат","грабёж"],["куштор","убийство"],["оштӣ","примирение"],
+["бахшиш","прощение"],["тавба","раскаяние"],["қасос","месть"],["мукофот","награда"],["сазо","наказание"],
+["ҳаққонӣ","справедливость"],["ростӣ","правда"],["дурӯғ","ложь"],["бегуноҳ","невиновный"],["айб","вина / недостаток"],
+["нуқсон","недостаток"],["камбуди","недостаток"],["бартарӣ","преимущество"],["афзалият","преимущество"],["манфиат","интерес / выгода"],
+["имконият","возможность / шанс"],["эҳтимол","вероятность"],["яқин","уверенность"],["боварӣ","уверенность"],["умедворӣ","надежда"],
+["ноумедӣ","отчаяние"],["қаноат","удовлетворение"],["ризо","согласие / довольство"],["норизоӣ","недовольство"],["шикоят","жалоба"],
+["пешниҳод","предложение"],["дархост","просьба / запрос"],["талаб","требование"],["фармоиш","заказ"],["супориш","поручение"],
+["масъулият","ответственность"],["ӯҳдадорӣ","обязательство"],["қарз","долг"],["қарздор","должник"],["розӣ","согласный"],
+["мувофиқ","соответствующий"],["мухолиф","противоположный / противник"],["шарик","партнёр"],["рақиб","соперник"],["ҳариф","соперник"],
+["бегона","чужой"],["хориҷӣ","иностранный"],["дохилӣ","внутренний"],["маҳаллӣ","местный"],["умумӣ","общий"],
+["хусусӣ","частный"],["расмӣ","официальный"],["ғайрирасмӣ","неофициальный"],["ошкор","явный"],["пинҳон","скрытый"],
+["ошкоро","открыто"],["маҷбурӣ","принудительно"],["ихтиёрӣ","добровольно"],["тасодуфӣ","случайно"],["ҳатмӣ","обязательно"],
+["зарурӣ","необходимо"],["муҳим","важно"],["аҳамиятнок","значительный"],["арзанда","достойный"],["муносиб","подходящий"],
+["қулай","удобный"],["нокулай","неудобный"],["осон","лёгкий"],["мушкИл","трудный"],["содда","простой"],
+["мураккаб","сложный"],["норавшан","неясный"],["дақиқ","точный"],["нодақиқ","неточный"],["нодуруст","неправильный"],
+["комил","полный / совершенный"],["номукаммал","неполный"],["тамом","законченный"],["ноТамом","незаконченный"],["васеъ","широкий"],
+["чуқур","глубокий"],["сатҳӣ","поверхностный"],["зоҳирӣ","внешний"],["ботинӣ","внутренний"],["аввалия","начальный"],
+["ниҳоӣ","окончательный"],["ҷузъӣ","частичный"],["доимӣ","постоянный"],["муваққатӣ","временный"],["ҳамешагӣ","вечный"],
+["абадӣ","вечный"],["қадимӣ","древний"],["муосир","современный"],["наврас","подросток"],["ҷавонмард","юноша"],
+["духтарак","девочка"],["писарак","мальчик"],["мардона","мужественный"],["занона","женственный"],["солим","здоровый"],
+["зинда","живой"],["мурда","мёртвый"],["беҳуш","без сознания"],["ҳушёр","в сознании"],["бедор","бодрствующий"],
+["фаъол","активный"],["ғайрифаъол","пассивный"],["энергикӣ","энергичный"],["суст","слабый"],["гУлгун","розовый"],
+["тиллоӣ","золотистый"],["нуқрагӣ","серебристый"],["рангин","цветной"],["беранг","бесцветный"]
+];
+
+const STORAGE_KEY = "tj_words_state_v1";
+let state = loadState();
+
+function defaultState(){
+  return {
+    learned: [],
+    streak: 0,
+    current: 0,
+    stage: "learn",
+    options: null,
+    fake: null,
+    activeTab: "explore"
+  };
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      return Object.assign(defaultState(), s);
+    }
+  }catch(e){}
+  return defaultState();
+}
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+const stageEl = document.getElementById("stage");
+const learnedEl = document.getElementById("learnedVal");
+const totalEl = document.getElementById("totalVal");
+const streakEl = document.getElementById("streakVal");
+const repBadge = document.getElementById("repBadge");
+
+totalEl.textContent = WORDS.length;
+
+function isLearned(i){ return state.learned.includes(i); }
+function learnedCount(){ return state.learned.length; }
+
+function updateHeader(){
+  learnedEl.textContent = learnedCount();
+  streakEl.textContent = state.streak;
+  repBadge.textContent = Math.max(0, WORDS.length - learnedCount());
+}
+
+function nextWordIndex(){
+  for(let i=0;i<WORDS.length;i++){
+    if(!isLearned(i)) return i;
+  }
+  return -1;
+}
+
+function render(){
+  updateHeader();
+  const tab = state.activeTab || "explore";
+  document.querySelectorAll(".nav button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  if(tab==="explore") renderExplore();
+  else if(tab==="rep") renderRep();
+  else if(tab==="progress") renderProgress();
+  else if(tab==="rating") renderRating();
+  else if(tab==="dict") renderDict();
+}
+
+function renderExplore(){
+  let idx = state.current;
+  if(idx==null || isLearned(idx) || idx<0 || idx>=WORDS.length){
+    idx = nextWordIndex();
+    state.current = idx;
+    state.stage = "learn";
+    state.options = null;
+    saveState();
+  }
+  if(idx===-1){
+    stageEl.innerHTML = `<div class="card"><div class="empty">Все слова выучены 🎉<br><br>Нажмите «Сброс», чтобы повторить.</div></div>`;
+    return;
+  }
+  const [word, trans] = WORDS[idx];
+  const freq = Math.max(50, 3226 - idx*3);
+  const stage = state.stage || "learn";
+
+  if(stage==="learn"){
+    stageEl.innerHTML = `
+      <div class="card">
+        <div class="card-top">
+          <span class="pill">НОВОЕ СЛОВО</span>
+          <span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>
+        </div>
+        <div class="book-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5ZM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5Z"/>
+          </svg>
+        </div>
+        <div class="word">${word}</div>
+        <div class="translit">${trans}</div>
+        <div class="translation">${trans}</div>
+        <div class="freq">Частотность в списке: ${freq}</div>
+        <div class="divider"></div>
+        <button class="btn" id="startTest">Проверить себя →</button>
+        <div class="example"><span>Таджикский язык</span><span>${idx+1} из ${WORDS.length} ›</span></div>
+      </div>`;
+    document.getElementById("startTest").onclick = ()=>{
+      state.stage = "choose";
+      buildOptions(idx);
+      saveState();
+      render();
+    };
+  }
+
+  else if(stage==="choose"){
+    if(!state.options) buildOptions(idx);
+    const opts = state.options;
+    stageEl.innerHTML = `
+      <div class="card">
+        <div class="card-top">
+          <span class="pill">ВЫБЕРИТЕ СЛОВО</span>
+          <span class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span>
+        </div>
+        <div class="word" style="font-size:26px">${trans}</div>
+        <div class="freq">Частотность в списке: ${freq}</div>
+        <div class="divider"></div>
+        <div class="options" id="opts"></div>
+      </div>`;
+    const box = document.getElementById("opts");
+    opts.forEach((o, k)=>{
+      const div = document.createElement("div");
+      div.className = "opt";
+      div.innerHTML = `<span class="num">${k+1}</span><span class="txt">${WORDS[o][0]}</span>`;
+      div.onclick = ()=> chooseOption(div, o, idx);
+      box.appendChild(div);
+    });
+  }
+
+  else if(stage==="choose_done"){
+    const opts = state.options;
+    stageEl.innerHTML = `
+      <div class="card">
+        <div class="card-top">
+          <span class="pill">ВЫБЕРИТЕ СЛОВО</span>
+          <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span>
+        </div>
+        <div class="word" style="font-size:26px">${trans}</div>
+        <div class="freq">Частотность в списке: ${freq}</div>
+        <div class="divider"></div>
+        <div class="options" id="opts"></div>
+        <div class="feedback">
+          <div class="fb-title">✓ Верно!</div>
+          <div class="fb-sub">${trans} · 1 / 3</div>
+          <button class="btn" id="further">Далее →</button>
+        </div>
+      </div>`;
+    const box = document.getElementById("opts");
+    opts.forEach((o, k)=>{
+      const div = document.createElement("div");
+      div.className = "opt" + (o===idx ? " correct" : " dim");
+      div.innerHTML = `<span class="num">${k+1}</span><span class="txt">${WORDS[o][0]} ${o===idx?"✓":""}</span>`;
+      box.appendChild(div);
+    });
+    document.getElementById("further").onclick = ()=>{
+      state.stage = "check";
+      state.fake = null;
+      saveState();
+      render();
+    };
+  }
+
+  else if(stage==="check"){
+    if(!state.fake){
+      state.fake = (Math.random()<0.35) ? "неверный перевод" : trans;
+      saveState();
+    }
+    const fake = state.fake;
+    stageEl.innerHTML = `
+      <div class="card">
+        <div class="card-top">
+          <span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span>
+          <span class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span>
+        </div>
+        <div class="word">${word}</div>
+        <div class="translit">${trans}</div>
+        <div class="translation">${fake}</div>
+        <div class="freq">Частотность в списке: ${freq}</div>
+        <div class="divider"></div>
+        <div class="two-buttons">
+          <button class="btn red" id="incorrect">✕ Неверно</button>
+          <button class="btn green" id="right">✓ Верно</button>
+        </div>
+      </div>`;
+    document.getElementById("incorrect").onclick = ()=> checkAnswer(fake!==trans, idx);
+    document.getElementById("right").onclick = ()=> checkAnswer(fake===trans, idx);
+  }
+
+  else if(stage==="check_done"){
+    const fake = state.fake;
+    const wasRight = fake===trans;
+    stageEl.innerHTML = `
+      <div class="card">
+        <div class="card-top">
+          <span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span>
+          <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></span>
+        </div>
+        <div class="word">${word}</div>
+        <div class="translit">${trans}</div>
+        <div class="translation">${fake}</div>
+        <div class="freq">Частотность в списке: ${freq}</div>
+        <div class="divider"></div>
+        <div class="two-buttons">
+          <button class="btn red" id="incorrect">✕ Неверно</button>
+          <button class="btn green" id="right">✓ Верно</button>
+        </div>
+        <div class="feedback ${wasRight?"":"wrong"}">
+          <div class="fb-title">${wasRight?"✓ Верно!":"✕ Не совсем"}</div>
+          <div class="fb-sub">${wasRight?trans:`Правильно: ${trans}`} · 2 / 3</div>
+          <button class="btn" id="further">Далее →</button>
+        </div>
+      </div>`;
+    document.getElementById("further").onclick = ()=>{
+      markLearned(idx);
+      state.stage = "learn";
+      state.current = null;
+      state.options = null;
+      state.fake = null;
+      saveState();
+      render();
+    };
+  }
+}
+
+function buildOptions(idx){
+  const set = new Set([idx]);
+  while(set.size<4){
+    set.add(Math.floor(Math.random()*WORDS.length));
+  }
+  state.options = [...set].sort(()=>Math.random()-0.5);
+}
+function chooseOption(div, o, idx){
+  if(o===idx){
+    div.classList.add("correct");
+    state.stage = "choose_done";
+    saveState();
+    render();
+  } else {
+    div.classList.add("wrong");
+  }
+}
+function checkAnswer(correct, idx){
+  state.stage = "check_done";
+  saveState();
+  render();
+}
+function markLearned(idx){
+  if(!isLearned(idx)) state.learned.push(idx);
+  state.streak = Math.min(9, state.streak + 1);
+}
+
+function renderRep(){
+  const unlearned = WORDS.map((w,i)=>i).filter(i=>!isLearned(i));
+  stageEl.innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="pill">ПОВТОРЕНИЕ</span><span class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></span></div>
+      <div class="empty">Слов к повторению: <b>${unlearned.length}</b><br><br>Продолжайте изучение во вкладке «Изучение».</div>
+    </div>`;
+}
+function renderProgress(){
+  const done = learnedCount();
+  const pct = Math.round(done / WORDS.length * 100);
+  stageEl.innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="pill">МОЙ ПРОГРЕСС</span></div>
+      <div style="font-size:34px;font-weight:800;text-align:center;margin:10px 0">${pct}%</div>
+      <div style="text-align:center;color:var(--muted);margin-bottom:16px">${done} из ${WORDS.length} слов выучено</div>
+      <div class="divider"></div>
+      <div class="list-item"><span>Всего слов</span><b>${WORDS.length}</b></div>
+      <div class="list-item"><span>Выучено</span><b>${done}</b></div>
+      <div class="list-item"><span>Осталось</span><b>${WORDS.length-done}</b></div>
+    </div>`;
+}
+function renderRating(){
+  stageEl.innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="pill">РЕЙТИНГ</span></div>
+      <div class="empty">Топ пользователей появится здесь.<br><br>Ваша серия: 🔥 ${state.streak}</div>
+    </div>`;
+}
+function renderDict(){
+  const rows = WORDS.map(([w,t],i)=>`<div class="list-item"><span>${i+1}. ${w}</span><b>${t}</b></div>`).join("");
+  stageEl.innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="pill">СЛОВАРЬ</span></div>
+      <div style="max-height:60vh;overflow:auto;padding-right:4px">${rows}</div>
+    </div>`;
+}
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+  btn.onclick = ()=>{
+    state.activeTab = btn.dataset.tab;
+    saveState();
+    render();
+  };
+});
+
+document.getElementById("resetBtn").onclick = (e)=>{
+  e.preventDefault();
+  if(confirm("Сбросить весь прогресс?")){
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    saveState();
+    render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
