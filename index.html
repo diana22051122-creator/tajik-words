@@ -6,24 +6,14 @@
 <title>Слова таджикского языка</title>
 <style>
   :root{
-    --bg:#eef4ee;
-    --card:#ffffff;
-    --ink:#1f2a22;
-    --muted:#7d8f82;
-    --green:#3f6b4f;
-    --green-soft:#dcebdf;
-    --green-line:#b9d4bf;
-    --accent:#2f5d43;
-    --radius:26px;
-    --shadow:0 10px 30px rgba(47,93,67,.10);
+    --bg:#eef4ee; --card:#ffffff; --ink:#1f2a22; --muted:#7d8f82;
+    --green:#3f6b4f; --green-soft:#dcebdf; --green-line:#b9d4bf;
+    --accent:#2f5d43; --radius:26px; --shadow:0 10px 30px rgba(47,93,67,.10);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-    background:linear-gradient(180deg,#e9f1ea 0%,#f3f8f3 60%,#e6efe7 100%);
-    color:var(--ink);display:flex;justify-content:center;
-  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    background:linear-gradient(180deg,#e9f1ea 0%,#f3f8f3 60%,#e6efe7 100%);color:var(--ink);display:flex;justify-content:center}
   .app{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;padding:14px 14px 0;position:relative}
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
   .title{font-size:21px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -82,41 +72,21 @@
     <div class="title">Слова таджикского</div>
     <div class="streak"><span class="flame">🔥</span><span id="streakVal">0</span></div>
   </div>
-
   <div class="subline">
     <span>Прогресс сохраняется на этом устройстве</span>
     <a href="#" id="resetBtn">Сброс</a>
   </div>
-
   <div class="learned-row">
     <span>Выучено</span>
     <span><span class="big" id="learnedVal">0</span> / <span id="totalVal">500</span></span>
   </div>
-
   <div class="stage" id="stage"></div>
-
   <nav class="nav">
-    <button class="active" data-tab="explore">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Изучение
-    </button>
-    <button data-tab="rep">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 20v-5h5"/></svg>
-      Повторение
-      <span class="badge" id="repBadge">0</span>
-    </button>
-    <button data-tab="progress">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-      Прогресс
-    </button>
-    <button data-tab="rating">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg>
-      Рейтинг
-    </button>
-    <button data-tab="dict">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5ZM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5Z"/></svg>
-      Словарь
-    </button>
+    <button class="active" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Изучение</button>
+    <button data-tab="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 20v-5h5"/></svg>Повторение<span class="badge" id="repBadge">0</span></button>
+    <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Прогресс</button>
+    <button data-tab="rating"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg>Рейтинг</button>
+    <button data-tab="dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5ZM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5Z"/></svg>Словарь</button>
   </nav>
 </div>
 
@@ -299,40 +269,35 @@ const WORDS = [
 ["тиллоӣ","золотистый"],["нуқрагӣ","серебристый"],["рангин","цветной"],["беранг","бесцветный"]
 ];
 
-const STORAGE_KEY = "tj_words_state_v2";
-const MAX_ACTIVE = 3;      // сколько слов в работе одновременно
-const TARGET = 3;          // сколько успешных ответов нужно для выучки
+const STORAGE_KEY = "tj_words_state_v3";
+const MAX_ACTIVE = 4;
+const TARGET = 3;
 
 let state = loadState();
 
 function defaultState(){
   return {
-    nextIndex: 0,          // следующее новое слово
-    active: [],            // [{i: индекс слова, score: 0..3, seenLearn: bool}]
-    learned: [],           // индексы выученных
+    nextIndex: 0,
+    active: [],
+    learned: [],
     streak: 0,
     activeTab: "explore",
-    // текущий экран
-    mode: "idle",          // idle | learn | choose | choose_done | check | check_done | learned_done
-    currentActive: null,   // индекс в массиве active (не индекс слова)
+    mode: "idle",
+    currentActive: null,
     options: null,
     fake: null,
-    lastWord: null
+    lastWasRight: null,
+    lastActuallyCorrect: null
   };
 }
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const s = JSON.parse(raw);
-      return Object.assign(defaultState(), s);
-    }
+    if(raw) return Object.assign(defaultState(), JSON.parse(raw));
   }catch(e){}
   return defaultState();
 }
-function saveState(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
 const stageEl = document.getElementById("stage");
 const learnedEl = document.getElementById("learnedVal");
@@ -346,27 +311,17 @@ function updateHeader(){
   streakEl.textContent = state.streak;
   repBadge.textContent = state.active.length;
 }
+function wordOf(a){ return WORDS[a.i]; }
 
-function wordOf(activeItem){ return WORDS[activeItem.i]; }
-
-/* ---------- управление пулом ---------- */
 function fillPool(){
-  // добавляем новые слова, пока пул не заполнен и есть слова
   while(state.active.length < MAX_ACTIVE && state.nextIndex < WORDS.length){
     state.active.push({ i: state.nextIndex, score: 0, learnedShown: false });
     state.nextIndex++;
   }
 }
-function wordIsLearned(i){ return state.learned.includes(i); }
-function removeFromActive(activeIdx){
-  state.active.splice(activeIdx, 1);
-}
 
-/* выбор, что показать дальше */
 function nextStep(){
   fillPool();
-
-  // если есть слово, которое ещё не показывали как новое — показываем его
   const fresh = state.active.findIndex(a => !a.learnedShown);
   if(fresh !== -1){
     state.active[fresh].learnedShown = true;
@@ -377,69 +332,51 @@ function nextStep(){
     saveState();
     return;
   }
+  if(state.active.length === 0){ state.mode = "idle"; saveState(); return; }
 
-  if(state.active.length === 0){
-    state.mode = "idle";
-    saveState();
-    return;
-  }
-
-  // иначе выбираем активное слово для проверки:
-  // приоритет — меньше score, потом случайно
-  const candidates = state.active
-    .map((a, idx) => ({idx, score:a.score}))
-    .sort((x,y)=> x.score - y.score);
+  const candidates = state.active.map((a,idx)=>({idx, score:a.score}))
+    .sort((x,y)=>x.score-y.score);
   const minScore = candidates[0].score;
   const pool = candidates.filter(c=>c.score===minScore);
   const pick = pool[Math.floor(Math.random()*pool.length)].idx;
-
   state.currentActive = pick;
 
-  // чередуем тип вопроса: если score чётный — выбор слова, если нечётный — верно/неверно
-  const sc = state.active[pick].score;
-  if(sc % 2 === 0){
+  const act = state.active[pick];
+  if(act.score % 2 === 0){
     state.mode = "choose";
-    buildOptions(state.active[pick].i);
+    buildOptions(act.i);
   } else {
     state.mode = "check";
-    state.fake = (Math.random()<0.4) ? pickWrongTranslation(state.active[pick].i) : wordOf(state.active[pick])[1];
+    // 50% шанс показать неверный перевод, чтобы пользователь выбирал "Неверно"
+    const wrong = Math.random() < 0.5;
+    state.fake = wrong ? pickWrongTranslation(act.i) : WORDS[act.i][1];
   }
   saveState();
 }
+
 function pickWrongTranslation(correctI){
-  let tries = 0;
-  while(tries < 50){
+  for(let tries=0; tries<100; tries++){
     const j = Math.floor(Math.random()*WORDS.length);
-    if(j!==correctI && WORDS[j][1]!==WORDS[correctI][1]) return WORDS[j][1];
-    tries++;
+    if(j !== correctI && WORDS[j][1] !== WORDS[correctI][1]) return WORDS[j][1];
   }
   return "неверный перевод";
 }
 function buildOptions(correctI){
   const set = new Set([correctI]);
-  while(set.size<4){
-    set.add(Math.floor(Math.random()*WORDS.length));
-  }
+  while(set.size<4) set.add(Math.floor(Math.random()*WORDS.length));
   state.options = [...set].sort(()=>Math.random()-0.5);
 }
 
-/* ---------- ответы ---------- */
 function onChooseOption(optionI){
   const act = state.active[state.currentActive];
   if(!act) return;
-  const correct = optionI === act.i;
-  if(correct){
+  if(optionI === act.i){
     state.mode = "choose_done";
     saveState();
     render();
   } else {
-    // подсветить неверный, дать попробовать ещё
     const box = document.getElementById("opts");
-    if(box){
-      [...box.children].forEach(el=>{
-        if(el.dataset.i == optionI) el.classList.add("wrong");
-      });
-    }
+    if(box) [...box.children].forEach(el=>{ if(el.dataset.i == optionI) el.classList.add("wrong"); });
   }
 }
 function onChooseFurther(){
@@ -460,16 +397,14 @@ function onChooseFurther(){
 function onCheckAnswer(userSaysCorrect){
   const act = state.active[state.currentActive];
   if(!act) return;
-  const real = wordOf(act)[1];
+  const real = WORDS[act.i][1];
   const shown = state.fake;
   const actuallyCorrect = (shown === real);
   const userRight = (userSaysCorrect === actuallyCorrect);
 
-  if(userRight){
-    act.score++;
-  } else {
-    act.score = Math.max(0, act.score - 1);
-  }
+  if(userRight) act.score++;
+  else act.score = Math.max(0, act.score - 1);
+
   state.mode = "check_done";
   state.lastWasRight = userRight;
   state.lastActuallyCorrect = actuallyCorrect;
@@ -481,11 +416,7 @@ function onCheckAnswer(userSaysCorrect){
   render();
 }
 function onLearnedDoneFurther(){
-  // удаляем выученное слово из активных
-  const act = state.active[state.currentActive];
-  if(act){
-    removeFromActive(state.currentActive);
-  }
+  if(state.currentActive != null) state.active.splice(state.currentActive, 1);
   state.currentActive = null;
   state.mode = "idle";
   state.options = null;
@@ -495,13 +426,10 @@ function onLearnedDoneFurther(){
   render();
 }
 
-/* ---------- РЕНДЕР ---------- */
 function render(){
   updateHeader();
   const tab = state.activeTab || "explore";
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.toggle("active", b.dataset.tab === tab);
-  });
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active", b.dataset.tab === tab));
   if(tab==="explore") renderExplore();
   else if(tab==="rep") renderRep();
   else if(tab==="progress") renderProgress();
@@ -511,23 +439,18 @@ function render(){
 
 function renderExplore(){
   if(state.mode === "idle") nextStep();
-
   if(state.mode === "idle" || state.active.length === 0){
     const doneAll = state.nextIndex >= WORDS.length && state.active.length === 0;
     stageEl.innerHTML = `<div class="card"><div class="empty">${doneAll ? "Все слова выучены 🎉<br><br>Нажмите «Сброс», чтобы повторить." : "Загрузка…"}</div></div>`;
     return;
   }
-
   if(state.mode === "learned_done"){
     const act = state.active[state.currentActive];
     if(!act){ nextStep(); return renderExplore(); }
     const [word, trans] = wordOf(act);
     stageEl.innerHTML = `
       <div class="card">
-        <div class="card-top">
-          <span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span>
-          <span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span>
-        </div>
+        <div class="card-top"><span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span><span class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></div>
         <div class="word">${word}</div>
         <div class="translit">${trans}</div>
         <div class="translation">${trans}</div>
@@ -552,15 +475,8 @@ function renderExplore(){
   if(state.mode === "learn"){
     stageEl.innerHTML = `
       <div class="card">
-        <div class="card-top">
-          <span class="pill">НОВОЕ СЛОВО</span>
-          <span class="dots">${dotsHtml(score)}</span>
-        </div>
-        <div class="book-circle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5ZM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5Z"/>
-          </svg>
-        </div>
+        <div class="card-top"><span class="pill">НОВОЕ СЛОВО</span><span class="dots">${dotsHtml(score)}</span></div>
+        <div class="book-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H3V5ZM21 5h-7a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h7V5Z"/></svg></div>
         <div class="word">${word}</div>
         <div class="translit">${trans}</div>
         <div class="translation">${trans}</div>
@@ -570,44 +486,32 @@ function renderExplore(){
         <div class="example"><span>Таджикский язык</span><span>${act.i+1} из ${WORDS.length} ›</span></div>
       </div>`;
     document.getElementById("startTest").onclick = ()=>{
-      state.mode = "choose";
-      buildOptions(act.i);
-      saveState();
-      render();
+      state.mode = "choose"; buildOptions(act.i); saveState(); render();
     };
   }
-
   else if(state.mode === "choose"){
     if(!state.options) buildOptions(act.i);
     stageEl.innerHTML = `
       <div class="card">
-        <div class="card-top">
-          <span class="pill">ВЫБЕРИТЕ СЛОВО</span>
-          <span class="dots">${dotsHtml(score)}</span>
-        </div>
+        <div class="card-top"><span class="pill">ВЫБЕРИТЕ СЛОВО</span><span class="dots">${dotsHtml(score)}</span></div>
         <div class="word" style="font-size:26px">${trans}</div>
         <div class="freq">Частотность в списке: ${freq}</div>
         <div class="divider"></div>
         <div class="options" id="opts"></div>
       </div>`;
     const box = document.getElementById("opts");
-    state.options.forEach((o, k)=>{
+    state.options.forEach((o,k)=>{
       const div = document.createElement("div");
-      div.className = "opt";
-      div.dataset.i = o;
+      div.className = "opt"; div.dataset.i = o;
       div.innerHTML = `<span class="num">${k+1}</span><span class="txt">${WORDS[o][0]}</span>`;
       div.onclick = ()=> onChooseOption(o);
       box.appendChild(div);
     });
   }
-
   else if(state.mode === "choose_done"){
     stageEl.innerHTML = `
       <div class="card">
-        <div class="card-top">
-          <span class="pill">ВЫБЕРИТЕ СЛОВО</span>
-          <span class="dots">${dotsHtml(score+1)}</span>
-        </div>
+        <div class="card-top"><span class="pill">ВЫБЕРИТЕ СЛОВО</span><span class="dots">${dotsHtml(score+1)}</span></div>
         <div class="word" style="font-size:26px">${trans}</div>
         <div class="freq">Частотность в списке: ${freq}</div>
         <div class="divider"></div>
@@ -619,7 +523,7 @@ function renderExplore(){
         </div>
       </div>`;
     const box = document.getElementById("opts");
-    state.options.forEach((o, k)=>{
+    state.options.forEach((o,k)=>{
       const div = document.createElement("div");
       div.className = "opt" + (o===act.i ? " correct" : " dim");
       div.innerHTML = `<span class="num">${k+1}</span><span class="txt">${WORDS[o][0]} ${o===act.i?"✓":""}</span>`;
@@ -627,14 +531,10 @@ function renderExplore(){
     });
     document.getElementById("further").onclick = onChooseFurther;
   }
-
   else if(state.mode === "check"){
     stageEl.innerHTML = `
       <div class="card">
-        <div class="card-top">
-          <span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span>
-          <span class="dots">${dotsHtml(score)}</span>
-        </div>
+        <div class="card-top"><span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span><span class="dots">${dotsHtml(score)}</span></div>
         <div class="word">${word}</div>
         <div class="translit">${trans}</div>
         <div class="translation">${state.fake}</div>
@@ -648,16 +548,12 @@ function renderExplore(){
     document.getElementById("incorrect").onclick = ()=> onCheckAnswer(false);
     document.getElementById("right").onclick = ()=> onCheckAnswer(true);
   }
-
   else if(state.mode === "check_done"){
     const actuallyCorrect = state.lastActuallyCorrect;
     const userRight = state.lastWasRight;
     stageEl.innerHTML = `
       <div class="card">
-        <div class="card-top">
-          <span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span>
-          <span class="dots">${dotsHtml(score)}</span>
-        </div>
+        <div class="card-top"><span class="pill">ПЕРЕВОД ВЕРНЫЙ?</span><span class="dots">${dotsHtml(score)}</span></div>
         <div class="word">${word}</div>
         <div class="translit">${trans}</div>
         <div class="translation">${state.fake}</div>
@@ -674,15 +570,8 @@ function renderExplore(){
         </div>
       </div>`;
     document.getElementById("further").onclick = ()=>{
-      if(score >= TARGET){
-        // слово только что стало выученным
-        state.mode = "learned_done";
-        saveState();
-        render();
-      } else {
-        nextStep();
-        render();
-      }
+      if(score >= TARGET){ state.mode = "learned_done"; saveState(); render(); }
+      else { nextStep(); render(); }
     };
   }
 }
@@ -723,28 +612,15 @@ function renderProgress(){
     </div>`;
 }
 function renderRating(){
-  stageEl.innerHTML = `
-    <div class="card">
-      <div class="card-top"><span class="pill">РЕЙТИНГ</span></div>
-      <div class="empty">Топ пользователей появится здесь.<br><br>Ваша серия: 🔥 ${state.streak}</div>
-    </div>`;
+  stageEl.innerHTML = `<div class="card"><div class="card-top"><span class="pill">РЕЙТИНГ</span></div><div class="empty">Топ пользователей появится здесь.<br><br>Ваша серия: 🔥 ${state.streak}</div></div>`;
 }
 function renderDict(){
   const rows = WORDS.map(([w,t],i)=>`<div class="list-item"><span>${i+1}. ${w}</span><b>${t}</b></div>`).join("");
-  stageEl.innerHTML = `
-    <div class="card">
-      <div class="card-top"><span class="pill">СЛОВАРЬ</span></div>
-      <div style="max-height:60vh;overflow:auto;padding-right:4px">${rows}</div>
-    </div>`;
+  stageEl.innerHTML = `<div class="card"><div class="card-top"><span class="pill">СЛОВАРЬ</span></div><div style="max-height:60vh;overflow:auto;padding-right:4px">${rows}</div></div>`;
 }
 
-/* навигация */
 document.querySelectorAll(".nav button").forEach(btn=>{
-  btn.onclick = ()=>{
-    state.activeTab = btn.dataset.tab;
-    saveState();
-    render();
-  };
+  btn.onclick = ()=>{ state.activeTab = btn.dataset.tab; saveState(); render(); };
 });
 document.getElementById("resetBtn").onclick = (e)=>{
   e.preventDefault();
